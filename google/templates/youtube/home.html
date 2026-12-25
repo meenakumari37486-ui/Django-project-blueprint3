@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>YouTube Home</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>▶ YouTube</h2>
+
+        <input type="text" placeholder="Search">
+
+        <button>Search</button>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <p>🏠 Home</p>
+        <p>🎬 Shorts</p>
+        <p>📺 Subscriptions</p>
+        <p>📚 Library</p>
+        <p>⏰ History</p>
+    </div>
+
+    <!-- Videos -->
+    <div class="videos">
+
+        
+
+        <h2 style="padding:20px">My Portfolio Video</h2>
+        <div style="padding:0 20px 40px 20px">
+            {% for v in videos %}
+            {% if v.video %}
+            <h3>{{ v.title }}</h3>
+            <video controls width="640" style="max-width:100%">
+                <source src="{{ v.video.url }}" type="video/mp4">
+            </video>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/pp.jpg' %}">
+            <h3>Live Music</h3>
+            <p>Live Music Channel</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/gg.jpg' %}">
+            <h3>Despacito Song</h3>
+            <p>Music Video</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/image.png' %}">
+            <h3>Nature Video</h3>
+            <p>Beautiful Nature</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/oo.jpg' %}">
+            <h3>Big Buck Bunny</h3>
+            <p>Animation Video</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/iee.avif' %}">
+            <h3>Big Buck Bunny</h3>
+            <p>Animation Video</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/pp.jpg' %}">
+            <h3>Big Buck Bunny</h3>
+            <p>Animation Video</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/yy.jpg' %}">
+            <h3>Big Buck Bunny</h3>
+            <p>Animation Video</p>
+        </div>
+
+        <div class="video">
+            <img src="{% static 'images/uu.jpg' %}">
+            <h3>Big Buck Bunny</h3>
+            <p>Animation Video</p>
+        </div>
+
+    </div>
+
+
+
+</body>
+
+</html>

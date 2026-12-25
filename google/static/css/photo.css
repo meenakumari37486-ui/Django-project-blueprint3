@@ -1,0 +1,146 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #202124;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  white-space: nowrap;
+  color: #5f6368;
+}
+
+.pinwheel {
+  color: #ea4335;
+  font-size: 28px;
+}
+
+.search-box {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f1f3f4;
+  border-radius: 24px;
+  padding: 10px 16px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+}
+
+.upload-btn {
+  background: #c2e7ff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #7b1fa2;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.layout {
+  display: flex;
+}
+
+.sidebar {
+  width: 230px;
+  padding: 16px 12px;
+  flex-shrink: 0;
+}
+
+.sidebar a {
+  display: block;
+  color: #202124;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 24px;
+  margin-bottom: 6px;
+}
+
+.sidebar a:hover {
+  background: #f0f4f9;
+}
+
+.sidebar a.active {
+  background: #d3e3fd;
+  font-weight: bold;
+}
+
+.main {
+  flex: 1;
+  padding: 10px 20px 30px;
+  min-width: 0;
+}
+
+.main h2 {
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.card {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #f1f3f4;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .logo b { display: none; }
+  .upload-btn { padding: 10px 12px; }
+}

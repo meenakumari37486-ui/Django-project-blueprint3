@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Photos</title>
+  <link rel="stylesheet" href="{% static 'css/photo.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <span class="pinwheel">✿</span> Google <b>Photos</b>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" placeholder="Search your photos">
+  </div>
+
+  <button class="upload-btn">⬆ Upload</button>
+  <div class="avatar">S</div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="#" class="active">🖼 Photos</a>
+    <a href="#">⭐ Favourites</a>
+    <a href="#">📁 Albums</a>
+    <a href="#">🔗 Shared with me</a>
+    <a href="#">🗑 Trash</a>
+  </aside>
+
+ <div class="grid">
+  <div class="card"><img src="{% static 'images/butter.png' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/image.png' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/gg.jpg' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/hh.avif' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/iee.avif' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/ii.jpg' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/jj.jpg' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/uu.jpg' %}" alt="photo"></div>
+  <div class="card"><img src="{% static 'images/yy.jpg' %}" alt="photo"></div>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Maps</title>
+  <link rel="stylesheet" href="{% static 'css/map.css' %}">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="search-area">
+      <button class="menu-btn">☰</button>
+      <div class="search-box">
+        <input type="text" id="placeInput" placeholder="Search Google Maps">
+        <button onclick="searchPlace()">🔍</button>
+      </div>
+    </div>
+
+    <div class="chips">
+      <button onclick="showPlace('Restaurants near me')">🍔 Restaurants</button>
+      <button onclick="showPlace('Hotels near me')">🏨 Hotels</button>
+      <button onclick="showPlace('Petrol pump near me')">⛽ Petrol</button>
+      <button onclick="showPlace('Coffee near me')">☕ Coffee</button>
+    </div>
+
+    <h2>Saved places</h2>
+
+    <div class="place" onclick="showPlace('Connaught Place Delhi')">
+      <div class="place-icon">📍</div>
+      <div>
+        <h3>Connaught Place</h3>
+        <p>New Delhi · 4.5 ★ · Market</p>
+      </div>
+    </div>
+
+    <div class="place" onclick="showPlace('India Gate Delhi')">
+      <div class="place-icon">📍</div>
+      <div>
+        <h3>India Gate</h3>
+        <p>New Delhi · 4.7 ★ · Monument</p>
+      </div>
+    </div>
+
+    <div class="place" onclick="showPlace('Mumbai Marine Drive')">
+      <div class="place-icon">📍</div>
+      <div>
+        <h3>Marine Drive</h3>
+        <p>Mumbai · 4.6 ★ · Sea beach</p>
+      </div>
+    </div>
+
+    <div class="place" onclick="showPlace('Bangalore MG Road')">
+      <div class="place-icon">📍</div>
+      <div>
+        <h3>MG Road</h3>
+        <p>Bangalore · 4.4 ★ · Shopping</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="map-area">
+    <iframe id="mapFrame" src="https://www.google.com/maps?q=Delhi&output=embed" loading="lazy"></iframe>
+  </main>
+
+</div>
+
+<script>
+function showPlace(place) {
+  document.getElementById('placeInput').value = place;
+  document.getElementById('mapFrame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(place) + '&output=embed';
+}
+function searchPlace() {
+  let place = document.getElementById('placeInput').value;
+  if (place == '') { alert('Pehle jagah ka naam likho'); return; }
+  showPlace(place);
+}
+document.getElementById('placeInput').addEventListener('keyup', function(e) {
+  if (e.key == 'Enter') searchPlace();
+});
+</script>
+
+</body>
+</html>
