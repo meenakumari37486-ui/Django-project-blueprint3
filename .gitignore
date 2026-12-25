@@ -1,0 +1,5 @@
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+Screen_Recording_2026-12-23_220830.mp4
